@@ -1,3 +1,6 @@
+<img width="1920" height="1080" alt="カスタムテーマプラグインアドオン" src="https://github.com/user-attachments/assets/d9d8e4a9-e4e4-48d4-a5b7-48e02187ecea" />
+
+
 # カスタムテーマプラグインアドオン
 ## 本プラグイン制作者:HAIsan
 ## 元プラグイン制作者:tetra_te
