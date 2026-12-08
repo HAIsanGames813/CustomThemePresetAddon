@@ -1,0 +1,103 @@
+<Window x:Class="CustomThemePresetAddon.PresetListEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="登録済みプリセット一覧"
+        Style="{DynamicResource {x:Type Window}}"
+        Width="480"
+        Height="380"
+        MinWidth="380"
+        MinHeight="260"
+        ResizeMode="CanResize"
+        ShowInTaskbar="False">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="プリセット名をダブルクリックすると名前を編集できます。"
+                   Opacity="0.8"
+                   Margin="0,0,0,8"
+                   TextWrapping="Wrap" />
+
+        <DataGrid x:Name="PresetDataGrid"
+                  Grid.Row="1"
+                  ItemsSource="{Binding Rows}"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  CanUserReorderColumns="False"
+                  CanUserResizeRows="False"
+                  CanUserSortColumns="False"
+                  HeadersVisibility="Column"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  GridLinesVisibility="Horizontal"
+                  Margin="0,0,0,10"
+                  SelectionChanged="OnSelectionChanged"
+                  BeginningEdit="OnBeginningEdit"
+                  CellEditEnding="OnCellEditEnding">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="プリセット名"
+                                    Binding="{Binding EditingName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                    Width="*" />
+
+                <DataGridTemplateColumn Header="配色"
+                                        IsReadOnly="True"
+                                        Width="Auto">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal"
+                                        VerticalAlignment="Center"
+                                        Margin="4,2">
+                                <Border Width="13" Height="13" CornerRadius="2" Margin="0,0,2,0"
+                                        BorderThickness="1" BorderBrush="#40808080"
+                                        Background="{Binding PreviewColor900Brush}" />
+                                <Border Width="13" Height="13" CornerRadius="2" Margin="0,0,2,0"
+                                        BorderThickness="1" BorderBrush="#40808080"
+                                        Background="{Binding PreviewColor850Brush}" />
+                                <Border Width="13" Height="13" CornerRadius="2" Margin="0,0,2,0"
+                                        BorderThickness="1" BorderBrush="#40808080"
+                                        Background="{Binding PreviewColor800Brush}" />
+                                <Border Width="13" Height="13" CornerRadius="2" Margin="0,0,2,0"
+                                        BorderThickness="1" BorderBrush="#40808080"
+                                        Background="{Binding PreviewForegroundBrush}" />
+                                <Border Width="13" Height="13" CornerRadius="2" Margin="0,0,2,0"
+                                        BorderThickness="1" BorderBrush="#40808080"
+                                        Background="{Binding PreviewSelection1Brush}" />
+                                <Border Width="13" Height="13" CornerRadius="2"
+                                        BorderThickness="1" BorderBrush="#40808080"
+                                        Background="{Binding PreviewSelection2Brush}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <DataGridTextColumn Header="アイコン"
+                                    Binding="{Binding IconColorLabel}"
+                                    IsReadOnly="True"
+                                    Width="60" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Grid Grid.Row="2">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                <Button x:Name="MoveUpButton" Content="↑" Width="28" Margin="0,0,4,0" Padding="0,3"
+                        ToolTip="上へ移動" Click="OnMoveUpClick" />
+                <Button x:Name="MoveDownButton" Content="↓" Width="28" Margin="0,0,8,0" Padding="0,3"
+                        ToolTip="下へ移動" Click="OnMoveDownClick" />
+                <Button x:Name="DeleteButton" Content="削除" Width="64" Padding="0,3"
+                        Click="OnDeleteClick" />
+            </StackPanel>
+
+            <Button Content="閉じる"
+                    Width="85"
+                    Padding="0,3"
+                    HorizontalAlignment="Right"
+                    IsCancel="True"
+                    Click="OnCloseClick" />
+        </Grid>
+    </Grid>
+</Window>
