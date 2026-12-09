@@ -9,7 +9,7 @@
 前提プラグイン「カスタムテーマプラグイン」の機能を拡張するプラグインです
 
 ### インストール方法
-必ず https://github.com/tetra-te/CustomThemePlugin/releases にて前提プラグインを導入してください
+必ず https://github.com/tetra-te/CustomThemePlugin/releases にて前提プラグインを導入してから本プラグインを導入してください
 
 ### 拡張内容
 プリセット追加機能の追加
